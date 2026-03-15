@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YTBlaze — YouTube Video Downloader</title>
+    <meta name="description" content="Download YouTube videos in any quality — fast, free, and easy. No ads, no limits.">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Grid Overlay -->
+    <div class="grid-overlay"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fab fa-youtube"></i>
+            </div>
+            <span class="logo-text">YT<span class="accent">Blaze</span></span>
+        </div>
+        <nav class="nav-badges">
+            <span class="badge"><i class="fas fa-bolt"></i> Fast</span>
+            <span class="badge"><i class="fas fa-shield-halved"></i> Safe</span>
+            <span class="badge"><i class="fas fa-infinity"></i> Free</span>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-badge">
+                <i class="fas fa-fire"></i> No signup required
+            </div>
+            <h1 class="hero-title">
+                Download Any<br>
+                <span class="gradient-text">YouTube Video</span>
+            </h1>
+            <p class="hero-sub">Paste a YouTube link, pick your quality, and download instantly.</p>
+
+            <!-- URL Input Bar -->
+            <div class="search-container" id="search-container">
+                <div class="search-bar">
+                    <i class="fab fa-youtube search-icon"></i>
+                    <input
+                        type="text"
+                        id="url-input"
+                        class="url-input"
+                        placeholder="Paste YouTube URL here..."
+                        autocomplete="off"
+                        spellcheck="false"
+                    />
+                    <button class="paste-btn" id="paste-btn" title="Paste from clipboard">
+                        <i class="fas fa-clipboard"></i>
+                    </button>
+                    <button class="fetch-btn" id="fetch-btn">
+                        <span class="btn-text"><i class="fas fa-search"></i> Fetch Video</span>
+                        <span class="btn-loading hidden"><i class="fas fa-spinner fa-spin"></i> Fetching...</span>
+                    </button>
+                </div>
+                <div class="error-msg hidden" id="error-msg">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <span id="error-text">Error message</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Result Card -->
+        <section class="result-section hidden" id="result-section">
+            <div class="result-card">
+                <div class="result-card-glow"></div>
+
+                <!-- Video Info -->
+                <div class="video-info">
+                    <div class="thumb-wrapper">
+                        <img id="video-thumbnail" src="" alt="Video thumbnail" class="thumbnail">
+                        <div class="thumb-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <div class="duration-badge" id="duration-badge">0:00</div>
+                    </div>
+                    <div class="video-meta">
+                        <h2 class="video-title" id="video-title">Video Title</h2>
+                        <div class="meta-row">
+                            <span class="meta-item"><i class="fas fa-user"></i> <span id="video-channel">Channel</span></span>
+                            <span class="meta-item"><i class="fas fa-eye"></i> <span id="video-views">0</span> views</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quality Selector -->
+                <div class="quality-section">
+                    <h3 class="section-label"><i class="fas fa-sliders"></i> Select Quality</h3>
+                    <div class="quality-grid" id="quality-grid">
+                        <!-- Quality buttons injected here -->
+                    </div>
+                </div>
+
+                <!-- Download Button -->
+                <button class="download-btn" id="download-btn">
+                    <i class="fas fa-download"></i>
+                    <span id="download-btn-text">Download Now</span>
+                </button>
+
+                <!-- Progress Bar -->
+                <div class="progress-wrapper hidden" id="progress-wrapper">
+                    <div class="progress-info">
+                        <span id="progress-status">Downloading...</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Download Complete -->
+                <div class="complete-wrapper hidden" id="complete-wrapper">
+                    <div class="complete-icon"><i class="fas fa-circle-check"></i></div>
+                    <div class="complete-text">
+                        <strong>Download Complete!</strong>
+                        <span>Your file is ready</span>
+                    </div>
+                    <a class="save-btn" id="save-link" href="#"><i class="fas fa-floppy-disk"></i> Save File</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-gauge-high"></i></div>
+                <h3>Lightning Fast</h3>
+                <p>Download at maximum speed with no throttling or limits.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-photo-film"></i></div>
+                <h3>All Qualities</h3>
+                <p>From 144p to 4K Ultra HD — pick the resolution you need.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-music"></i></div>
+                <h3>Audio Only</h3>
+                <p>Extract audio as MP3 from any YouTube video instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                <h3>100% Private</h3>
+                <p>No account needed. Files deleted automatically after download.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>YTBlaze &copy; 2026 — For personal use only. Respect content creators.</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
